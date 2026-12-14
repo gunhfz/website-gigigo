@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GIGIGO // Dental Architecture — Sculpting the Future of Painless Aesthetics</title>
+<meta name="description" content="GIGIGO Dental Care — high-precision dental engineering across 15+ hubs in Solo Raya &amp; Central Java." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070A'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='%23D4AF37'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { obsidian: '#05070A', gold: '#D4AF37', chrome: '#E2E8F0', clinical: '#00F0FF' },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          body: ['Inter', '"Plus Jakarta Sans"', 'ui-sans-serif', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { -webkit-font-smoothing: antialiased; }
+  html, body { background: #05070A; }
+  body {
+    font-family: Inter, "Plus Jakarta Sans", sans-serif;
+    overflow-x: hidden;
+    color: #fff;
+  }
+  ::selection { background: rgba(212,175,55,.3); color: #fff; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #05070A; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(212,175,55,.5); }
+
+  /* ---------- LAYERS ---------- */
+  #webgl {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* ---------- TYPE SYSTEM ---------- */
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    opacity: .65;
+    line-height: 1.6;
+  }
+  .display {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: .98;
+  }
+  .h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1.06;
+  }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+
+  /* ---------- GLASS INSTRUMENT PANELS ---------- */
+  .glass {
+    position: relative;
+    background: linear-gradient(180deg, rgba(14,18,24,.74), rgba(7,10,14,.68));
+    border: 1px solid rgba(255,255,255,.085);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+    box-shadow:
+      0 40px 90px -50px rgba(0,0,0,.95),
+      inset 0 1px 0 rgba(255,255,255,.055);
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,.05), transparent 55%);
+  }
+  .console {
+    background: linear-gradient(180deg, rgba(10,13,18,.86), rgba(5,7,10,.9));
+    border: 1px solid rgba(255,255,255,.10);
+    -webkit-backdrop-filter: blur(28px) saturate(1.2);
+    backdrop-filter: blur(28px) saturate(1.2);
+    box-shadow: 0 60px 120px -60px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.06);
+    transition: border-color .6s ease, box-shadow .6s ease;
+  }
+  .console.is-locked {
+    border-color: rgba(212,175,55,.55);
+    box-shadow: 0 60px 120px -60px rgba(0,0,0,1), 0 0 60px -30px rgba(212,175,55,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
+  /* soft dark radial backdrops so type stays crisp over WebGL */
+  .editorial::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -18% -14% -46% -12%;
+    background: radial-gradient(58% 66% at 18% 82%, rgba(5,7,10,.94) 0%, rgba(5,7,10,.72) 42%, rgba(5,7,10,0) 74%);
+    pointer-events: none;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn-gold, .btn-ghost {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 15px 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: .6em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .btn-gold {
+    background: #D4AF37;
+    color: #07090C;
+    border: 1px solid #D4AF37;
+    font-weight: 500;
+  }
+  .btn-gold:hover { background: #E8C765; border-color: #E8C765; box-shadow: 0 14px 40px -18px rgba(212,175,55,.9); }
+  .btn-ghost {
+    background: rgba(255,255,255,.02);
+    color: rgba(255,255,255,.74);
+    border: 1px solid rgba(255,255,255,.17);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,.4); color: #fff; background: rgba(255,255,255,.05); }
+
+  .pill-btn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    color: rgba(255,255,255,.8);
+    background: rgba(255,255,255,.03);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: border-color .35s, color .35s, background-color .35s;
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+  }
+  .pill-btn:hover { border-color: rgba(212,175,55,.75); color: #D4AF37; background: rgba(212,175,55,.06); }
+
+  /* ---------- TELEMETRY ROWS ---------- */
+  .telemetry-row { border-top: 1px solid rgba(255,255,255,.09); padding: 18px 0; }
+  .telemetry-row:last-child { border-bottom: 1px solid rgba(255,255,255,.09); }
+
+  /* ---------- TREATMENT SWITCHER ---------- */
+  .treatment-item {
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: background-color .4s ease, padding-left .4s ease;
+  }
+  .treatment-item::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: #D4AF37;
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .treatment-item:hover { background: rgba(255,255,255,.035); padding-left: 20px; }
+  .treatment-item.is-active { background: rgba(212,175,55,.055); padding-left: 20px; }
+  .treatment-item.is-active::before { transform: scaleY(1); }
+  .t-num { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.4); transition: color .35s; }
+  .treatment-item.is-active .t-num, .treatment-item:hover .t-num { color: #D4AF37; }
+  .t-name { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: clamp(14px, 1.35vw, 17px); letter-spacing: -.015em; color: rgba(255,255,255,.86); transition: color .35s; }
+  .treatment-item.is-active .t-name { color: #fff; }
+  .t-meta { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.4); text-align: right; transition: color .35s; }
+  .treatment-item.is-active .t-meta { color: rgba(0,240,255,.85); }
+
+  /* ---------- BRANCH PILLS ---------- */
+  .branch-pill {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.025);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .35s, background-color .35s, transform .35s;
+  }
+  .branch-pill:hover { border-color: rgba(255,255,255,.28); transform: translateX(-4px); }
+  .branch-pill.is-active { border-color: rgba(212,175,55,.6); background: rgba(212,175,55,.07); }
+  .branch-pill .bp-name { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.82); }
+  .branch-pill.is-active .bp-name { color: #D4AF37; }
+  .branch-pill .bp-time { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .1em; color: rgba(255,255,255,.4); white-space: nowrap; }
+
+  /* ---------- FORM ---------- */
+  .field-label {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: .5;
+    margin-bottom: 8px;
+  }
+  .field-input {
+    width: 100%;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.11);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 300;
+    color: #fff;
+    outline: none;
+    border-radius: 0;
+    transition: border-color .3s ease, background-color .3s ease;
+  }
+  .field-input::placeholder { color: rgba(255,255,255,.28); }
+  .field-input:focus { border-color: rgba(212,175,55,.75); background: rgba(212,175,55,.045); }
+  select.field-input {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23D4AF37' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 34px;
+    cursor: pointer;
+  }
+  select.field-input option { background: #0A0D12; color: #fff; }
+  .field-input.is-invalid { border-color: rgba(255,90,90,.7); }
+
+  /* ---------- MISC ---------- */
+  .hairline { height: 1px; background: rgba(255,255,255,.12); }
+  .dot-pulse { animation: dotPulse 2.4s ease-in-out infinite; }
+  @keyframes dotPulse { 0%,100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+  .scan-tick { animation: tick 3.6s linear infinite; }
+  @keyframes tick { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+  #pre-bar { transition: width .3s ease; }
+  .chapter { position: relative; }
+  @media (prefers-reduced-motion: reduce) {
+    .dot-pulse, .scan-tick { animation: none; }
+  }
+</style>
+</head>
+<body class="bg-obsidian font-body antialiased">
+<!-- ===== FIXED WEBGL CANVAS (z-index 0) ===== -->
+<canvas id="webgl"></canvas>
+
+<!-- ===== HUD HEADER ===== -->
+<header class="fixed top-0 inset-x-0 z-50 px-5 md:px-10 py-4 md:py-5 flex items-center justify-between gap-4">
+  <div class="eyebrow !opacity-100 flex items-center gap-2 whitespace-nowrap">
+    <span class="inline-block w-1.5 h-1.5 bg-gold rotate-45"></span>
+    <span class="text-white/75">GIGIGO</span>
+    <span class="text-gold">//</span>
+    <span class="text-white/45 hidden sm:inline">DENTAL ARCHITECTURE</span>
+  </div>
+
+  <div id="telemetry" class="hidden lg:flex items-center gap-3 px-4 py-2 border border-white/10 bg-white/[.03] backdrop-blur-xl">
+    <span class="dot-pulse w-1.5 h-1.5 rounded-full bg-clinical"></span>
+    <span id="telemetry-text" class="mono text-[10.5px] tracking-[.15em] uppercase text-white/70">CHAPTER 01 / 05 — PRECISION</span>
+  </div>
+
+  <button id="book-btn" class="pill-btn magnetic">
+    <span>BOOK PRIORITY VISIT</span><span class="text-gold">↗</span>
+  </button>
+</header>
+
+<!-- scroll progress hairline -->
+<div class="fixed top-0 inset-x-0 z-50 h-px bg-white/5">
+  <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-gold/40 via-gold to-clinical/70"></div>
+</div>
+
+<main id="scroll-root">
+
+<!-- ============ CHAPTER 01 — HERO ============ -->
+<section id="ch1" class="chapter z-10 min-h-screen flex items-end">
+  <div class="editorial relative w-full px-5 md:px-10 pb-14 md:pb-20 pt-32">
+    <div class="max-w-[860px]">
+      <p class="eyebrow hero-anim mb-6 flex items-center gap-3">
+        <span class="inline-block w-8 h-px bg-gold/70"></span>
+        SYS.01 // SOLO RAYA &amp; CENTRAL JAVA — 15+ BRANCHES
+      </p>
+      <h1 class="display hero-anim text-[clamp(2.2rem,5.6vw,5rem)] max-w-[17ch]">
+        <span class="sm:block">Sculpting the Future</span>
+        <span class="sm:block">of <span class="text-gold">Painless Aesthetics.</span></span>
+      </h1>
+      <p class="hero-anim mt-6 max-w-[54ch] text-[15px] md:text-[17px] font-light leading-relaxed text-white/60">
+        High-precision dental engineering, warm hospitality, and accessible luxury—crafted for 100,000+ radiant smiles.
+      </p>
+      <div class="hero-anim mt-9 flex flex-wrap items-center gap-4">
+        <button class="btn-gold magnetic" data-scroll="#ch5">RESERVE CONSULTATION</button>
+        <button class="btn-ghost magnetic" data-scroll="#ch2">SCROLL TO EXPLORE ↓</button>
+      </div>
+      <div class="hero-anim mt-12 flex items-center gap-5 eyebrow">
+        <span>EST. SOLO RAYA</span>
+        <span class="h-px w-16 bg-white/15"></span>
+        <span>100,000+ SMILES</span>
+        <span class="h-px w-16 bg-white/15 hidden sm:block"></span>
+        <span class="hidden sm:inline text-clinical/70">LIVE SCAN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02 — THE ARCHITECTURE ============ -->
+<section id="ch2" class="chapter z-10 min-h-[120vh] flex items-center px-5 md:px-10 py-28">
+  <div class="glass reveal w-full max-w-[460px] p-7 md:p-10">
+    <p class="eyebrow mb-5 flex items-center gap-3">
+      <span class="dot-pulse w-1.5 h-1.5 rounded-full bg-gold"></span>
+      SYS.02 // CLINICAL PRECISION
+    </p>
+    <h2 class="h2 text-[clamp(1.85rem,3.4vw,2.8rem)]">Luxury Standard.<br /><span class="text-white/55">Accessible to All.</span></h2>
+
+    <div class="mt-8">
+      <div class="telemetry-row reveal">
+        <div class="flex items-baseline gap-4">
+          <span class="mono text-[11px] tracking-[.15em] text-gold">01</span>
+          <h3 class="font-display text-[14.5px] tracking-[-.01em] font-medium">ZERO-GUESSWORK DIAGNOSTICS</h3>
+        </div>
+        <p class="mt-2 pl-8 text-[13.5px] font-light leading-relaxed text-white/55">
+          Next-gen ultrasonic &amp; digital scanning units for faster, virtually painless care.
+        </p>
+      </div>
+      <div class="telemetry-row reveal">
+        <div class="flex items-baseline gap-4">
+          <span class="mono text-[11px] tracking-[.15em] text-gold">02</span>
+          <h3 class="font-display text-[14.5px] tracking-[-.01em] font-medium">WARRANTIED TREATMENTS</h3>
+        </div>
+        <p class="mt-2 pl-8 text-[13.5px] font-light leading-relaxed text-white/55">
+          Transparent pricing backed by full clinical service guarantees.
+        </p>
+      </div>
+      <div class="telemetry-row reveal">
+        <div class="flex items-baseline gap-4">
+          <span class="mono text-[11px] tracking-[.15em] text-gold">03</span>
+          <h3 class="font-display text-[14.5px] tracking-[-.01em] font-medium">GIVE &amp; GIVE INITIATIVE</h3>
+        </div>
+        <p class="mt-2 pl-8 text-[13.5px] font-light leading-relaxed text-white/55">
+          Every visit powers our “100,000 Senyuman” free community dental mission.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-7 flex items-center justify-between eyebrow">
+      <span>INSTRUMENT PANEL // A</span>
+      <span class="text-clinical/60">TRANSMISSION 0.92</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03 — CURATED TREATMENTS ============ -->
+<section id="ch3" class="chapter z-10 min-h-[120vh] flex items-center justify-end px-5 md:px-10 py-28">
+  <div class="reveal w-full max-w-[600px]">
+    <div class="flex items-end justify-between gap-6 mb-6">
+      <div>
+        <p class="eyebrow mb-4 flex items-center gap-3">
+          <span class="inline-block w-8 h-px bg-clinical/70"></span>
+          SYS.03 // TREATMENT PROTOCOLS
+        </p>
+        <h2 class="h2 text-[clamp(1.85rem,3.4vw,2.8rem)]">Five Protocols.<br /><span class="text-white/55">One Standard.</span></h2>
+      </div>
+      <div class="hidden md:block text-right eyebrow">
+        <div class="text-clinical/70">SHADER STATE</div>
+        <div id="fx-readout" class="mono text-[11px] tracking-[.12em] uppercase text-white/50 mt-1">LASER // ACTIVE</div>
+      </div>
+    </div>
+
+    <div id="treatment-list" class="border-t border-white/[.09]">
+      <button class="treatment-item is-active" data-index="0">
+        <span class="t-num">01.</span>
+        <span class="t-name">Aesthetic Veneers &amp; Laser Whitening</span>
+        <span class="t-meta">45 MIN • PAIN: ZERO</span>
+      </button>
+      <button class="treatment-item" data-index="1">
+        <span class="t-num">02.</span>
+        <span class="t-name">Ultrasonic Warm-Water Scaling</span>
+        <span class="t-meta">30 MIN • PREVENTIVE</span>
+      </button>
+      <button class="treatment-item" data-index="2">
+        <span class="t-num">03.</span>
+        <span class="t-name">3D Digital Invisible Aligners</span>
+        <span class="t-meta">CUSTOM MAPPING</span>
+      </button>
+      <button class="treatment-item" data-index="3">
+        <span class="t-num">04.</span>
+        <span class="t-name">Gentle Pediatric Dental Suite</span>
+        <span class="t-meta">TRAUMA-FREE CARE</span>
+      </button>
+      <button class="treatment-item" data-index="4">
+        <span class="t-num">05.</span>
+        <span class="t-name">Biomimetic Restoration &amp; Implants</span>
+        <span class="t-meta">WARRANTIED</span>
+      </button>
+    </div>
+
+    <div class="mt-6 flex items-center justify-between eyebrow">
+      <span>HOVER / SELECT TO MORPH SHADER</span>
+      <span id="fx-index" class="text-gold">PROTOCOL 01</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04 — NETWORK RADAR ============ -->
+<section id="ch4" class="chapter z-10 min-h-screen flex items-center px-5 md:px-10 py-24">
+  <div class="glass reveal mx-auto w-full max-w-[1000px] p-7 md:p-11">
+    <div class="grid md:grid-cols-[1fr_1.1fr] gap-9 md:gap-12">
+      <div>
+        <p class="eyebrow mb-5 flex items-center gap-3">
+          <span class="dot-pulse w-1.5 h-1.5 rounded-full bg-clinical"></span>
+          SYS.04 // NETWORK HUBS (SOLO RAYA)
+        </p>
+        <h2 class="h2 text-[clamp(1.85rem,3.4vw,2.9rem)]">15+ Sanctuaries<br /><span class="text-white/55">Within Reach.</span></h2>
+        <p class="mt-5 text-[14px] font-light leading-relaxed text-white/55 max-w-[42ch]">
+          One clinical standard, distributed across Solo Raya—each hub running the same diagnostic stack, warranty policy and hospitality protocol.
+        </p>
+        <div class="mt-7 grid grid-cols-3 gap-4">
+          <div>
+            <div class="font-display text-[26px] font-bold tracking-[-.04em] text-gold">15+</div>
+            <div class="eyebrow mt-1">ACTIVE HUBS</div>
+          </div>
+          <div>
+            <div class="font-display text-[26px] font-bold tracking-[-.04em] text-white/85">12H</div>
+            <div class="eyebrow mt-1">DAILY OPEN</div>
+          </div>
+          <div>
+            <div class="font-display text-[26px] font-bold tracking-[-.04em] text-clinical">100K</div>
+            <div class="eyebrow mt-1">SMILES</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div id="branch-list" class="flex flex-col gap-2.5">
+          <button class="branch-pill is-active" data-branch="HUB 01 • PABELAN (FLAGSHIP UMS)" data-hours="OPEN 09:00–21:00 WIB" data-coord="−7.5482, 110.8271">
+            <span class="bp-name">HUB 01: PABELAN (FLAGSHIP UMS)</span>
+            <span class="bp-time">09:00–21:00</span>
+          </button>
+          <button class="branch-pill" data-branch="HUB 15 • UNS JEBRES SURAKARTA" data-hours="OPEN 09:00–21:00 WIB" data-coord="−7.5664, 110.8306">
+            <span class="bp-name">HUB 15: UNS JEBRES SURAKARTA</span>
+            <span class="bp-time">09:00–21:00</span>
+          </button>
+          <button class="branch-pill" data-branch="HUB 09 • SOLO BARU" data-hours="OPEN 09:00–21:00 WIB" data-coord="−7.5756, 110.8243">
+            <span class="bp-name">HUB 09: SOLO BARU</span>
+            <span class="bp-time">09:00–21:00</span>
+          </button>
+          <button class="branch-pill" data-branch="HUB 14 • SUKOHARJO KOTA" data-hours="OPEN 09:00–21:00 WIB" data-coord="−7.6216, 110.8494">
+            <span class="bp-name">HUB 14: SUKOHARJO KOTA</span>
+            <span class="bp-time">09:00–21:00</span>
+          </button>
+          <button class="branch-pill" data-branch="+ 11 OTHER BRANCHES" data-hours="FULL INDEX ON REQUEST" data-coord="SOLO RAYA GRID">
+            <span class="bp-name">+ 11 OTHER BRANCHES</span>
+            <span class="bp-time">INDEX ↗</span>
+          </button>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/[.09] flex items-center justify-between gap-4 eyebrow">
+          <span id="branch-detail">HUB 01 • PABELAN (FLAGSHIP UMS)</span>
+          <span id="branch-hours" class="text-gold whitespace-nowrap">OPEN 09:00–21:00 WIB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 05 — PRIORITY BOOKING CONSOLE ============ -->
+<section id="ch5" class="chapter z-10 min-h-screen flex flex-col items-center justify-center px-5 md:px-10 py-24">
+  <div id="console" class="console reveal w-full max-w-[780px] p-7 md:p-11">
+    <div class="flex items-start justify-between gap-6">
+      <div>
+        <p class="eyebrow mb-4 flex items-center gap-3">
+          <span class="dot-pulse w-1.5 h-1.5 rounded-full bg-gold"></span>
+          SYS.05 // INSTANT RESERVATION
+        </p>
+        <h2 class="h2 text-[clamp(1.85rem,3.4vw,2.8rem)]">Lock Your Priority Schedule.</h2>
+      </div>
+      <div class="hidden sm:block text-right eyebrow">
+        <div class="mono text-[10px] tracking-[.15em] text-white/40">QUEUE</div>
+        <div class="mono text-[22px] tracking-[-.03em] text-gold mt-1">03</div>
+      </div>
+    </div>
+
+    <form id="booking" class="mt-8 grid gap-5 sm:grid-cols-2" novalidate>
+      <div>
+        <label class="field-label" for="f-branch">Branch</label>
+        <select id="f-branch" class="field-input">
+          <option>Pabelan (Flagship UMS)</option>
+          <option>UNS Jebres Surakarta</option>
+          <option>Solo Baru</option>
+          <option>Sukoharjo Kota</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="f-treatment">Treatment</label>
+        <select id="f-treatment" class="field-input">
+          <option>Consultation</option>
+          <option>Scaling</option>
+          <option>Veneer</option>
+          <option>Aligners</option>
+          <option>Kids</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="field-label" for="f-date">Preferred Date</label>
+          <input id="f-date" class="field-input" type="date" />
+        </div>
+        <div>
+          <label class="field-label" for="f-time">Time</label>
+          <input id="f-time" class="field-input" type="time" value="10:00" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="field-label" for="f-name">Name</label>
+          <input id="f-name" class="field-input" type="text" placeholder="Full name" autocomplete="name" />
+        </div>
+        <div>
+          <label class="field-label" for="f-phone">WhatsApp</label>
+          <input id="f-phone" class="field-input" type="tel" placeholder="+62…" autocomplete="tel" />
+        </div>
+      </div>
+    </form>
+
+    <button id="confirm-btn" form="booking" type="submit" class="btn-gold magnetic w-full justify-center mt-7">
+      CONFIRM VIP APPOINTMENT →
+    </button>
+    <p id="confirm-line" class="mono text-[11px] tracking-[.12em] uppercase text-center mt-5 hidden" style="color:#D4AF37"></p>
+
+    <div class="mt-7 pt-5 border-t border-white/[.08] flex flex-wrap items-center justify-between gap-3 eyebrow">
+      <span>RESPONSE TIME &lt; 5 MIN • 08:00–21:00 WIB</span>
+      <span class="text-clinical/60">ENCRYPTED INTAKE</span>
+    </div>
+  </div>
+
+  <footer class="mt-10 text-center eyebrow px-4">
+    GIGIGO™ Dental Care • Founded by Rohmad Nur Cahyo &amp; drg. Monica Ekania •
+    <a href="#" class="text-gold/80 hover:text-gold transition-colors">@gigigo.id</a>
+  </footer>
+</section>
+
+</main>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian">
+  <div class="eyebrow !opacity-100 mb-5">GIGIGO <span class="text-gold">//</span> INITIALIZING INSTRUMENT GROUND</div>
+  <div class="h-px w-56 bg-white/10 overflow-hidden">
+    <div id="pre-bar" class="h-full w-0 bg-gold"></div>
+  </div>
+  <div class="mono text-[10px] tracking-[.2em] uppercase text-white/30 mt-4">WEBGL • REFRACTIVE GLASS • 15 HUBS</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* =========================================================
+   00 — HELPERS
+   ========================================================= */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+/* uniform Catmull-Rom through control points */
+const catmull = (p0, p1, p2, p3, t) => {
+  const t2 = t * t, t3 = t2 * t;
+  return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+};
+
+/* =========================================================
+   01 — RENDERER / SCENE / CAMERA
+   ========================================================= */
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x05070a, 1);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 120);
+camera.position.set(0, 0.35, 6.4);
+
+/* environment: dark studio with cyan + champagne panels (expensive glass reflections) */
+const pmrem = new THREE.PMREMGenerator(renderer);
+function buildEnvironment() {
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x04060a);
+  const panel = (hex, intensity, w, h, pos, rot) => {
+    const mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+    mat.color.setHex(hex).multiplyScalar(intensity);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(pos[0], pos[1], pos[2]);
+    m.rotation.set(rot[0], rot[1], rot[2]);
+    s.add(m);
+  };
+  panel(0xffffff, 1.0, 7, 2.2, [0, 4.2, 0.5], [Math.PI / 2, 0, 0]);   // soft key strip
+  panel(0x00f0ff, 0.75, 3, 5.5, [-5, 1.2, 0], [0, Math.PI / 2, 0]);   // clinical cyan
+  panel(0xd4af37, 0.65, 3, 5.5, [5, 1.2, 0], [0, -Math.PI / 2, 0]);   // champagne gold
+  panel(0x0b1119, 1.0, 14, 14, [0, -3.2, 0], [-Math.PI / 2, 0, 0]);   // dark floor
+  panel(0x141a22, 1.0, 14, 8, [0, 1, -6], [0, 0, 0]);                 // dark back wall
+  return s;
+}
+scene.environment = pmrem.fromScene(buildEnvironment(), 0.03).texture;
+
+/* =========================================================
+   02 — INSTRUMENT GROUND (screen-space background shader)
+   obsidian base + radial-faded architectural grid + vignette
+   + two slow-drifting volumetric light fields
+   ========================================================= */
+const bgUniforms = {
+  uTime: { value: 0 },
+  uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+  uOffset: { value: new THREE.Vector2(0, 0) }
+};
+const bgMaterial = new THREE.ShaderMaterial({
+  depthTest: false,
+  depthWrite: false,
+  uniforms: bgUniforms,
+  vertexShader: `
+    varying vec2 vUv;
+    void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.99999, 1.0); }
+  `,
+  fragmentShader: `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uTime;
+    uniform vec2 uRes;
+    uniform vec2 uOffset;
+
+    float gridLine(vec2 p, float scale){
+      vec2 c = p * scale;
+      vec2 g = abs(fract(c - 0.5) - 0.5) / fwidth(c);
+      return 1.0 - min(min(g.x, g.y), 1.0);
+    }
+
+    void main(){
+      float aspect = uRes.x / max(uRes.y, 1.0);
+      vec2 uv = vUv;
+      vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+      vec2 gp = p + uOffset * 0.035;
+
+      vec3 col = vec3(0.0196, 0.0275, 0.0392); // #05070A
+
+      float d = length(p - vec2(0.0, 0.02));
+      float fade = smoothstep(1.15, 0.12, d);
+
+      float fine = gridLine(gp, 15.0);
+      float major = gridLine(gp, 3.75);
+      col += vec3(1.0) * (fine * 0.028 + major * 0.030) * fade;
+
+      /* volumetric light field A — clinical cyan */
+      vec2 l1 = vec2(-0.52 + 0.10 * sin(uTime * 0.061), 0.34 + 0.08 * cos(uTime * 0.047));
+      float f1 = exp(-pow(length(p - l1) / 0.42, 2.0));
+      col += vec3(0.0, 0.72, 0.86) * f1 * 0.042;
+
+      /* volumetric light field B — champagne gold */
+      vec2 l2 = vec2(0.62 + 0.09 * cos(uTime * 0.043), -0.30 + 0.09 * sin(uTime * 0.052));
+      float f2 = exp(-pow(length(p - l2) / 0.38, 2.0));
+      col += vec3(0.88, 0.68, 0.24) * f2 * 0.030;
+
+      /* vignette */
+      float vig = smoothstep(1.35, 0.34, length((uv - 0.5) * vec2(aspect, 1.0) * 1.6));
+      col *= mix(0.42, 1.0, vig);
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMaterial);
+bgQuad.frustumCulled = false;
+bgQuad.renderOrder = -10;
+scene.add(bgQuad);
+
+/* =========================================================
+   03 — LIGHTING (cool clinical rim + warm champagne key)
+   ========================================================= */
+scene.add(new THREE.AmbientLight(0x22303c, 0.75));
+
+const keyLight = new THREE.DirectionalLight(0xd4af37, 2.6);
+keyLight.position.set(3.4, 4.2, 2.6);
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0x00f0ff, 3.2);
+rimLight.position.set(-4.2, 1.6, -3.2);
+scene.add(rimLight);
+
+const fillLight = new THREE.PointLight(0x9fe8ff, 6, 18, 2);
+fillLight.position.set(-2.4, -1.4, 3.2);
+scene.add(fillLight);
+
+const goldCoreLight = new THREE.PointLight(0xd4af37, 5, 6, 2);
+goldCoreLight.position.set(0, 0.1, 0);
+scene.add(goldCoreLight);
+
+/* =========================================================
+   04 — PROCEDURAL MOLAR / CROWN CRYSTAL GEOMETRY
+   Built as a single parametric grid: root tip -> crown rim -> top cap
+   ========================================================= */
+const Y_TIP = -0.98;
+const Y_RIM = 0.45;
+const SIDE_SPLIT = 0.60;
+
+/* profile control points (uniform in t, t = 0 root tip .. 1 rim) */
+const PROF_R = [0.0, 0.36, 0.52, 0.60, 0.63, 0.70, 0.86, 0.96, 0.94];
+function profileRadius(t) {
+  const n = PROF_R.length - 1;
+  const x = clamp(t, 0, 1) * n;
+  let i = Math.floor(x);
+  if (i >= n) i = n - 1;
+  if (i < 0) i = 0;
+  const f = x - i;
+  const p0 = PROF_R[Math.max(0, i - 1)];
+  const p1 = PROF_R[i];
+  const p2 = PROF_R[Math.min(n, i + 1)];
+  const p3 = PROF_R[Math.min(n, i + 2)];
+  return catmull(p0, p1, p2, p3, f);
+}
+function sideRadius(t, theta) {
+  const y = lerp(Y_TIP, Y_RIM, t);
+  let r = profileRadius(t);
+  /* two-root groove, strongest at the tip */
+  const groove = 0.62 * (1 - smoothstep(-0.98, -0.10, y));
+  r *= 1 - groove * (0.5 + 0.5 * Math.cos(2 * theta));
+  /* developmental lobes on the crown body */
+  const lobe = 0.035 * smoothstep(-0.35, 0.15, y);
+  r *= 1 + lobe * Math.cos(4 * theta);
+  return Math.max(r, 0.0001);
+}
+function rimRadius(theta) { return sideRadius(1, theta); }
+
+/* cusp field: 4 gaussian cusps + central fossa, enveloped to zero at the rim */
+function cuspField(x, z) {
+  const g = (cx, cz, s, a) => a * Math.exp(-(((x - cx) * (x - cx) + (z - cz) * (z - cz)) / s));
+  let h = 0;
+  h += g(0.40, 0.40, 0.16, 0.42);
+  h += g(-0.40, 0.40, 0.16, 0.42);
+  h += g(0.40, -0.40, 0.16, 0.42);
+  h += g(-0.40, -0.40, 0.16, 0.42);
+  h -= g(0, 0, 0.10, 0.62);
+  return h;
+}
+function topHeight(rho, theta) {
+  const env = 1 - smoothstep(0.62, 0.84, rho);
+  const x = rho * Math.cos(theta), z = rho * Math.sin(theta);
+  return Y_RIM + 0.66 * cuspField(x, z) * env;
+}
+
+function buildCrownGeometry(segU = 220, segV = 160) {
+  const positions = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const uvs = new Float32Array((segU + 1) * (segV + 1) * 2);
+  const indices = [];
+  let vi = 0, ui = 0;
+
+  for (let j = 0; j <= segV; j++) {
+    const p = j / segV;
+    for (let i = 0; i <= segU; i++) {
+      const theta = (i / segU) * Math.PI * 2;
+      let x, y, z;
+      if (p <= SIDE_SPLIT) {
+        const t = p / SIDE_SPLIT;
+        const r = sideRadius(t, theta);
+        y = lerp(Y_TIP, Y_RIM, t);
+        x = Math.cos(theta) * r;
+        z = Math.sin(theta) * r;
+      } else {
+        const w = (p - SIDE_SPLIT) / (1 - SIDE_SPLIT);
+        const rMax = rimRadius(theta);
+        const rho = rMax * (1 - w);
+        y = topHeight(rho, theta);
+        x = Math.cos(theta) * rho;
+        z = Math.sin(theta) * rho;
+      }
+      positions[vi++] = x; positions[vi++] = y; positions[vi++] = z;
+      uvs[ui++] = i / segU; uvs[ui++] = p;
+    }
+  }
+  for (let j = 0; j < segV; j++) {
+    for (let i = 0; i < segU; i++) {
+      const a = j * (segU + 1) + i;
+      const b = a + 1;
+      const c = a + (segU + 1);
+      const d = c + 1;
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+
+  /* weld normals: seam columns + pole rows */
+  const nAttr = geo.attributes.normal;
+  const N = segU + 1;
+  const avg = (r0, r1) => {
+    const ax = [0, 0, 0];
+    for (let j = r0; j <= r1; j++) {
+      for (let i = 0; i < N; i++) {
+        const k = (j * N + i) * 3;
+        ax[0] += nAttr.array[k]; ax[1] += nAttr.array[k + 1]; ax[2] += nAttr.array[k + 2];
+      }
+    }
+    const len = Math.hypot(ax[0], ax[1], ax[2]) || 1;
+    return [ax[0] / len, ax[1] / len, ax[2] / len];
+  };
+  const setRow = (j, n) => {
+    for (let i = 0; i < N; i++) {
+      const k = (j * N + i) * 3;
+      nAttr.array[k] = n[0]; nAttr.array[k + 1] = n[1]; nAttr.array[k + 2] = n[2];
+    }
+  };
+  setRow(0, avg(1, 1));
+  setRow(segV, avg(segV - 1, segV - 1));
+  for (let j = 0; j <= segV; j++) {
+    const k0 = (j * N) * 3, k1 = (j * N + segU) * 3;
+    const sx = nAttr.array[k0] + nAttr.array[k1];
+    const sy = nAttr.array[k0 + 1] + nAttr.array[k1 + 1];
+    const sz = nAttr.array[k0 + 2] + nAttr.array[k1 + 2];
+    const len = Math.hypot(sx, sy, sz) || 1;
+    const n = [sx / len, sy / len, sz / len];
+    for (let i = 0; i < N; i++) {
+      const k = (j * N + i) * 3;
+      nAttr.array[k] = n[0]; nAttr.array[k + 1] = n[1]; nAttr.array[k + 2] = n[2];
+    }
+  }
+  nAttr.needsUpdate = true;
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+const crownGeo = buildCrownGeometry();
+
+/* =========================================================
+   05 — REFRACTIVE CRYSTAL GLASS MATERIAL (custom shader patch)
+   ========================================================= */
+const fx = { scan: 0.95, grid: 0.05, gold: 0.15 };
+const fxTarget = { scan: 0.95, grid: 0.05, gold: 0.15 };
+
+const glassUniforms = {
+  uTime: { value: 0 },
+  uScanY: { value: 0 },
+  uScanStrength: { value: fx.scan },
+  uGrid: { value: fx.grid },
+  uGold: { value: fx.gold }
+};
+
+function patchGlass(mat) {
+  mat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, glassUniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLocalPos;\nvarying vec2 vUv2;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocalPos = position;\nvUv2 = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>',
+        '#include <common>\nvarying vec3 vLocalPos;\nvarying vec2 vUv2;\nuniform float uTime;\nuniform float uScanY;\nuniform float uScanStrength;\nuniform float uGrid;\nuniform float uGold;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float band = 1.0 - smoothstep(0.0, 0.09, abs(vLocalPos.y - uScanY));
+        totalEmissiveRadiance += vec3(0.0, 0.94, 1.0) * band * uScanStrength;
+        vec2 gg = abs(fract(vUv2 * vec2(26.0, 18.0)) - 0.5);
+        float gline = 1.0 - smoothstep(0.40, 0.485, max(gg.x, gg.y));
+        totalEmissiveRadiance += vec3(0.78, 0.85, 0.92) * gline * uGrid * 0.55;
+        float gp = 0.5 + 0.5 * sin(vLocalPos.y * 7.0 - uTime * 2.4);
+        totalEmissiveRadiance += vec3(0.831, 0.686, 0.216) * uGold * gp;
+      `);
+  };
+  mat.customProgramCacheKey = () => 'gigigo-glass';
+  return mat;
+}
+
+const shellOuterMat = patchGlass(new THREE.MeshPhysicalMaterial({
+  color: 0xffffff,
+  transmission: 0.92,
+  ior: 1.52,
+  thickness: 1.8,
+  iridescence: 0.85,
+  iridescenceIOR: 1.32,
+  iridescenceThicknessRange: [120, 480],
+  roughness: 0.08,
+  metalness: 0,
+  clearcoat: 0.6,
+  clearcoatRoughness: 0.12,
+  envMapIntensity: 1.15,
+  specularIntensity: 1,
+  transparent: true,
+  opacity: 1
+}));
+
+const shellInnerMat = patchGlass(new THREE.MeshPhysicalMaterial({
+  color: 0xfff4d6,
+  transmission: 0.95,
+  ior: 1.44,
+  thickness: 0.9,
+  iridescence: 1.0,
+  iridescenceIOR: 1.28,
+  iridescenceThicknessRange: [220, 780],
+  roughness: 0.14,
+  metalness: 0,
+  envMapIntensity: 0.9,
+  transparent: true,
+  opacity: 0.9,
+  depthWrite: false
+}));
+
+/* =========================================================
+   06 — INTERNAL STRUCTURE: golden nerve fibers, chrome filaments, core
+   ========================================================= */
+const innerGroup = new THREE.Group();
+scene.add(innerGroup);
+
+const fiberMat = new THREE.MeshStandardMaterial({
+  color: 0x120c02,
+  emissive: new THREE.Color(0xd4af37),
+  emissiveIntensity: 1.5,
+  roughness: 0.35,
+  metalness: 0.5
+});
+
+const fiberRng = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(99173);
+for (let i = 0; i < 18; i++) {
+  const a = (i / 18) * Math.PI * 2 + (fiberRng() - 0.5) * 0.35;
+  const r0 = 0.10 + fiberRng() * 0.10;
+  const spread = 0.30 + fiberRng() * 0.22;
+  const pts = [
+    new THREE.Vector3(Math.cos(a) * r0 * 0.35, -0.86, Math.sin(a) * r0 * 0.35),
+    new THREE.Vector3(Math.cos(a) * r0 * 1.7, -0.56, Math.sin(a) * r0 * 1.7),
+    new THREE.Vector3(Math.cos(a) * 0.34, -0.24, Math.sin(a) * 0.34),
+    new THREE.Vector3(Math.cos(a + 0.55) * 0.46, 0.12, Math.sin(a + 0.55) * 0.46),
+    new THREE.Vector3(Math.cos(a + 0.95) * spread, 0.48, Math.sin(a + 0.95) * spread)
+  ];
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.4);
+  const tube = new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 46, 0.010 + fiberRng() * 0.006, 6, false),
+    fiberMat
+  );
+  innerGroup.add(tube);
+}
+
+/* liquid chrome structural filaments */
+const chromeMat = new THREE.MeshStandardMaterial({
+  color: 0xe2e8f0, metalness: 1, roughness: 0.14, envMapIntensity: 1.5
+});
+const ringSpecs = [
+  { r: 0.56, y: -0.18, rx: 0.38, rz: 0.12 },
+  { r: 0.78, y: 0.14, rx: -0.22, rz: 0.38 },
+  { r: 0.44, y: 0.30, rx: 1.18, rz: 0.52 },
+  { r: 0.46, y: -0.55, rx: 1.42, rz: -0.28 }
+];
+ringSpecs.forEach((s) => {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(s.r, 0.012, 8, 140), chromeMat);
+  ring.position.y = s.y;
+  ring.rotation.set(s.rx, 0, s.rz);
+  innerGroup.add(ring);
+});
+
+/* precision core */
+const coreMat = new THREE.MeshStandardMaterial({
+  color: 0x0d1016, metalness: 0.9, roughness: 0.22,
+  emissive: new THREE.Color(0xd4af37), emissiveIntensity: 0.5, envMapIntensity: 1.4
+});
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), coreMat);
+core.position.y = -0.04;
+innerGroup.add(core);
+
+const coreWire = new THREE.LineSegments(
+  new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.26, 1)),
+  new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+coreWire.position.y = -0.04;
+innerGroup.add(coreWire);
+
+/* =========================================================
+   07 — THE CENTRAL ARTIFACT (shells + scan rig)
+   ========================================================= */
+const artifact = new THREE.Group();
+scene.add(artifact);
+
+const shellOuter = new THREE.Mesh(crownGeo, shellOuterMat);
+const shellInner = new THREE.Mesh(crownGeo, shellInnerMat);
+shellInner.scale.setScalar(0.90);
+shellInner.position.y = 0.005;
+artifact.add(shellInner, shellOuter);
+
+/* precision laser-scan plane */
+const scanGroup = new THREE.Group();
+artifact.add(scanGroup);
+
+const scanDiscMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { uOpacity: { value: 0.8 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    varying vec2 vUv; uniform float uOpacity;
+    void main(){
+      float d = length(vUv - 0.5) * 2.0;
+      float ring = exp(-pow((d - 0.94) / 0.06, 2.0));
+      float fill = (1.0 - smoothstep(0.0, 1.0, d)) * 0.05;
+      float a = (ring * 0.95 + fill) * uOpacity;
+      if (a < 0.002) discard;
+      gl_FragColor = vec4(vec3(0.0, 0.94, 1.0), a);
+    }`
+});
+const scanDisc = new THREE.Mesh(new THREE.CircleGeometry(1.02, 96), scanDiscMat);
+scanDisc.rotation.x = -Math.PI / 2;
+scanGroup.add(scanDisc);
+
+const scanRingMat = new THREE.MeshBasicMaterial({
+  color: 0x00f0ff, transparent: true, opacity: 0.9,
+  blending: THREE.AdditiveBlending, depthWrite: false
+});
+const scanRing = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.005, 6, 180), scanRingMat);
+scanRing.rotation.x = Math.PI / 2;
+scanGroup.add(scanRing);
+
+/* =========================================================
+   08 — HOLOGRAPHIC NODE CONSTELLATION (chapter 04)
+   ========================================================= */
+const constel = new THREE.Group();
+constel.visible = false;
+scene.add(constel);
+
+const NODE_COUNT = 15;
+const nodePositions = [];
+const golden = Math.PI * (3 - Math.sqrt(5));
+for (let i = 0; i < NODE_COUNT; i++) {
+  const y = 1 - (i / (NODE_COUNT - 1)) * 2;
+  const radius = Math.sqrt(Math.max(0, 1 - y * y));
+  const theta = golden * i;
+  const rr = 2.55 + ((i * 37) % 11) * 0.045;
+  nodePositions.push(new THREE.Vector3(
+    Math.cos(theta) * radius * rr,
+    y * rr * 0.52 + 0.25,
+    Math.sin(theta) * radius * rr
+  ));
+}
+
+const HUBS = new Set([0, 4, 8, 11, 14]);
+const nodeMats = [];
+nodePositions.forEach((p, i) => {
+  const isHub = HUBS.has(i);
+  const mat = new THREE.MeshBasicMaterial({
+    color: isHub ? 0xd4af37 : 0x00f0ff,
+    transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  nodeMats.push(mat);
+  const node = new THREE.Mesh(new THREE.SphereGeometry(isHub ? 0.075 : 0.045, 16, 16), mat);
+  node.position.copy(p);
+  constel.add(node);
+
+  if (isHub) {
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.19, 0.0045, 6, 90),
+      new THREE.MeshBasicMaterial({
+        color: 0xd4af37, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      })
+    );
+    halo.position.copy(p);
+    halo.rotation.x = Math.PI / 2.4;
+    halo.userData.spin = 0.35 + i * 0.05;
+    nodeMats.push(halo.material);
+    constel.add(halo);
+  }
+});
+
+/* nearest-neighbour links + radial links to hubs */
+const linkVerts = [];
+const linked = new Set();
+for (let i = 0; i < NODE_COUNT; i++) {
+  const dists = [];
+  for (let j = 0; j < NODE_COUNT; j++) {
+    if (i === j) continue;
+    dists.push([nodePositions[i].distanceTo(nodePositions[j]), j]);
+  }
+  dists.sort((a, b) => a[0] - b[0]);
+  for (let k = 0; k < 2; k++) {
+    const j = dists[k][1];
+    const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+    if (linked.has(key)) continue;
+    linked.add(key);
+    linkVerts.push(nodePositions[i], nodePositions[j]);
+  }
+  if (HUBS.has(i)) linkVerts.push(new THREE.Vector3(0, 0.2, 0), nodePositions[i]);
+}
+const linkGeo = new THREE.BufferGeometry().setFromPoints(linkVerts);
+const linkMat = new THREE.LineBasicMaterial({
+  color: 0x00f0ff, transparent: true, opacity: 0,
+  blending: THREE.AdditiveBlending, depthWrite: false
+});
+const links = new THREE.LineSegments(linkGeo, linkMat);
+constel.add(links);
+
+/* radar sweep ring */
+const radarMat = new THREE.MeshBasicMaterial({
+  color: 0x00f0ff, transparent: true, opacity: 0,
+  blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+});
+const radar = new THREE.Mesh(new THREE.RingGeometry(2.85, 2.87, 160), radarMat);
+radar.rotation.x = -Math.PI / 2;
+radar.position.y = 0.25;
+constel.add(radar);
+
+/* =========================================================
+   09 — SUSPENDED DUST (depth cue)
+   ========================================================= */
+const dustCount = 700;
+const dustPos = new Float32Array(dustCount * 3);
+const dustSeed = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(424243);
+for (let i = 0; i < dustCount; i++) {
+  dustPos[i * 3] = (dustSeed() - 0.5) * 22;
+  dustPos[i * 3 + 1] = (dustSeed() - 0.5) * 12;
+  dustPos[i * 3 + 2] = (dustSeed() - 0.5) * 12 - 2;
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  color: 0x9fd8e6, size: 0.022, sizeAttenuation: true,
+  transparent: true, opacity: 0.42,
+  blending: THREE.AdditiveBlending, depthWrite: false
+}));
+scene.add(dust);
+
+/* =========================================================
+   10 — POST PROCESSING (subtle architectural bloom)
+   ========================================================= */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight), 0.35, 0.55, 0.85
+);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* =========================================================
+   11 — SCROLL CHOREOGRAPHY (5 chapters)
+   ========================================================= */
+gsap.registerPlugin(ScrollTrigger);
+
+const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 1 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+
+const CAM = [
+  { pos: new THREE.Vector3(0, 0.35, 6.4), tgt: new THREE.Vector3(0, 0.05, 0) },   // 01 medium-wide, centered
+  { pos: new THREE.Vector3(3.0, 1.20, 3.9), tgt: new THREE.Vector3(0, 0.10, 0) },  // 02 orbit 45° right, closer
+  { pos: new THREE.Vector3(0.5, 0.35, 5.6), tgt: new THREE.Vector3(0, 0.00, 0) },  // 03 artifact to left third
+  { pos: new THREE.Vector3(0, 2.35, 9.6), tgt: new THREE.Vector3(0, 0.30, 0) },    // 04 pull back, constellation
+  { pos: new THREE.Vector3(0, 0.25, 7.0), tgt: new THREE.Vector3(0, 0.05, 0) }     // 05 ambient
+];
+const STATE = {
+  groupX:  [1.45, 0, -1.75, 0, 0],
+  groupY:  [0, 0, 0, 0.20, 0],
+  explode: [0, 1, 0.15, 0, 0],
+  scale:   [1, 1, 1, 0.62, 1],
+  constel: [0, 0, 0, 1, 0],
+  fade:    [1, 1, 1, 0.4, 1]
+};
+const CHAPTER_META = ['PRECISION', 'ARCHITECTURE', 'PROTOCOLS', 'NETWORK', 'RESERVATION'];
+
+function sample(arr, p) {
+  const i = clamp(Math.floor(p), 0, 4);
+  const t = clamp(p - i, 0, 1);
+  return lerp(arr[i], arr[Math.min(i + 1, 4)], t);
+}
+
+const sections = Array.from(document.querySelectorAll('.chapter'));
+function chapterProgress() {
+  const centre = window.scrollY + window.innerHeight * 0.5;
+  let idx = 0;
+  for (let i = 0; i < sections.length; i++) {
+    const s = sections[i];
+    const top = s.offsetTop;
+    if (centre >= top) idx = i;
+  }
+  const s = sections[idx];
+  const local = clamp((centre - s.offsetTop) / Math.max(s.offsetHeight, 1), 0, 1);
+  const transition = smoothstep(0.5, 1.0, local);
+  return { idx, p: Math.min(4, idx + transition) };
+}
+
+/* pointer */
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+window.addEventListener('pointermove', (e) => {
+  tmx = (e.clientX / window.innerWidth) * 2 - 1;
+  tmy = (e.clientY / window.innerHeight) * 2 - 1;
+}, { passive: true });
+
+/* =========================================================
+   12 — RENDER LOOP
+   ========================================================= */
+const camPos = CAM[0].pos.clone();
+const camTgt = CAM[0].tgt.clone();
+const wantPos = new THREE.Vector3();
+const wantTgt = new THREE.Vector3();
+const clock = new THREE.Clock();
+let pSmooth = 0;
+let activeChapter = -1;
+const introOffset = { z: 2.4, y: 0.7 };
+
+const telemetryText = document.getElementById('telemetry-text');
+const progressBar = document.getElementById('progress-bar');
+
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  /* --- scroll state --- */
+  const { idx, p } = chapterProgress();
+  pSmooth += (p - pSmooth) * (1 - Math.exp(-dt * 6.5));
+
+  if (idx !== activeChapter) {
+    activeChapter = idx;
+    if (telemetryText) {
+      telemetryText.textContent = `CHAPTER 0${idx + 1} / 05 — ${CHAPTER_META[idx]}`;
+    }
+  }
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  if (progressBar) progressBar.style.width = `${clamp(window.scrollY / Math.max(docH, 1), 0, 1) * 100}%`;
+
+  /* --- pointer spring --- */
+  mx += (tmx - mx) * (1 - Math.exp(-dt * 4.5));
+  my += (tmy - my) * (1 - Math.exp(-dt * 4.5));
+
+  /* --- camera --- */
+  const c0 = CAM[clamp(Math.floor(pSmooth), 0, 4)];
+  const c1 = CAM[clamp(Math.floor(pSmooth) + 1, 0, 4)];
+  const ct = clamp(pSmooth - Math.floor(pSmooth), 0, 1);
+  wantPos.lerpVectors(c0.pos, c1.pos, ct);
+  wantTgt.lerpVectors(c0.tgt, c1.tgt, ct);
+  wantPos.x += mx * 0.35;
+  wantPos.y += -my * 0.22 + introOffset.y;
+  wantPos.z += introOffset.z;
+
+  camPos.lerp(wantPos, 1 - Math.exp(-dt * 5.5));
+  camTgt.lerp(wantTgt, 1 - Math.exp(-dt * 5.5));
+  camera.position.copy(camPos);
+  camera.lookAt(camTgt);
+
+  /* --- artifact state --- */
+  const explode = sample(STATE.explode, pSmooth);
+  const scl = sample(STATE.scale, pSmooth);
+  const fade = sample(STATE.fade, pSmooth);
+  const cw = sample(STATE.constel, pSmooth);
+
+  artifact.position.x = sample(STATE.groupX, pSmooth);
+  artifact.position.y = sample(STATE.groupY, pSmooth) + Math.sin(t * 0.65) * 0.05;
+  artifact.scale.setScalar(scl);
+  artifact.rotation.y = t * 0.11 + pSmooth * 0.85 + mx * 0.45;
+  artifact.rotation.x = my * 0.20 + Math.sin(t * 0.4) * 0.03;
+  artifact.rotation.z = Math.sin(t * 0.3) * 0.02;
+
+  shellOuter.scale.setScalar(1 + 0.13 * explode);
+  shellOuter.rotation.y = explode * 0.10;
+  shellInner.scale.setScalar(0.90 - 0.05 * explode);
+  shellInner.rotation.y = -explode * 0.07;
+  shellOuterMat.opacity = fade;
+  shellInnerMat.opacity = 0.9 * fade;
+
+  /* --- laser scan sweep --- */
+  const sweep = (Math.sin(t * 0.42) + 1) * 0.5;
+  const scanY = lerp(-1.15, 0.92, sweep);
+  scanGroup.position.y = scanY;
+  glassUniforms.uScanY.value = scanY;
+  glassUniforms.uTime.value = t;
+  glassUniforms.uScanStrength.value = fxTarget.scan;
+  glassUniforms.uGrid.value = fxTarget.grid;
+  glassUniforms.uGold.value = fxTarget.gold;
+
+  const pulse = 0.55 + 0.45 * Math.sin(t * 1.7);
+  const scanA = clamp(fxTarget.scan, 0, 2) * 0.42 * pulse * fade;
+  scanDiscMat.uniforms.uOpacity.value = scanA;
+  scanRingMat.opacity = clamp(scanA, 0, 1);
+
+  /* --- inner structure follows artifact --- */
+  innerGroup.rotation.y = -t * 0.06;
+  core.rotation.y = t * 0.5;
+  core.rotation.x = t * 0.31;
+  coreWire.rotation.y = -t * 0.4;
+  goldCoreLight.intensity = 2.6 + Math.sin(t * 2.2) * 0.7;
+
+  /* --- constellation --- */
+  constel.visible = cw > 0.01;
+  if (constel.visible) {
+    constel.rotation.y = t * 0.055;
+    constel.scale.setScalar(0.88 + 0.12 * cw);
+    linkMat.opacity = cw * 0.4;
+    radarMat.opacity = cw * 0.22;
+    radar.rotation.z = t * 0.3;
+    nodeMats.forEach((m, i) => { m.opacity = cw * (i % 5 === 0 ? 0.95 : 0.8); });
+  }
+
+  /* --- lights react to cursor --- */
+  keyLight.position.x = 3.4 + mx * 1.8;
+  keyLight.position.y = 4.2 - my * 1.4;
+  shellOuterMat.iridescenceThicknessRange = [120 + mx * 70, 480 + my * 140];
+  rimLight.intensity = 3.2 + Math.sin(t * 0.8) * 0.35;
+
+  /* --- ambient --- */
+  dust.rotation.y = t * 0.012;
+  dust.position.y = Math.sin(t * 0.2) * 0.2;
+  bgUniforms.uTime.value = t;
+  bgUniforms.uOffset.value.set(camera.position.x, camera.position.y);
+
+  composer.render();
+  requestAnimationFrame(tick);
+}
+
+/* =========================================================
+   13 — RESIZE
+   ========================================================= */
+function onResize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.setSize(w, h);
+  composer.setSize(w, h);
+  bloom.setSize(w, h);
+  bgUniforms.uRes.value.set(w, h);
+  ScrollTrigger.refresh();
+}
+window.addEventListener('resize', onResize);
+
+/* =========================================================
+   14 — HUD & CHAPTER INTERACTIONS
+   ========================================================= */
+const FX_PRESETS = [
+  { scan: 1.75, grid: 0.06, gold: 0.14, label: 'LASER // ACTIVE' },
+  { scan: 1.00, grid: 0.12, gold: 0.08, label: 'ULTRASONIC // WARM' },
+  { scan: 0.28, grid: 1.00, gold: 0.06, label: 'WIREFRAME // MAPPED' },
+  { scan: 0.38, grid: 0.05, gold: 1.05, label: 'GOLD PULSE // GENTLE' },
+  { scan: 0.62, grid: 0.38, gold: 0.58, label: 'BIOMIMETIC // STABLE' }
+];
+const fxReadout = document.getElementById('fx-readout');
+const fxIndex = document.getElementById('fx-index');
+const treatmentItems = Array.from(document.querySelectorAll('.treatment-item'));
+
+function setProtocol(i) {
+  const preset = FX_PRESETS[i];
+  if (!preset) return;
+  gsap.to(fxTarget, { scan: preset.scan, grid: preset.grid, gold: preset.gold, duration: 1.1, ease: 'power2.inOut' });
+  treatmentItems.forEach((el, k) => el.classList.toggle('is-active', k === i));
+  if (fxReadout) fxReadout.textContent = preset.label;
+  if (fxIndex) fxIndex.textContent = `PROTOCOL 0${i + 1}`;
+}
+treatmentItems.forEach((el) => {
+  const i = Number(el.dataset.index);
+  el.addEventListener('click', () => setProtocol(i));
+  el.addEventListener('mouseenter', () => setProtocol(i));
+});
+
+/* branch selector */
+const branchDetail = document.getElementById('branch-detail');
+const branchHours = document.getElementById('branch-hours');
+document.querySelectorAll('.branch-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.branch-pill').forEach((p) => p.classList.remove('is-active'));
+    pill.classList.add('is-active');
+    const apply = () => {
+      if (branchDetail) branchDetail.textContent = pill.dataset.branch;
+      if (branchHours) branchHours.textContent = pill.dataset.hours;
+    };
+    if (branchDetail) {
+      gsap.to([branchDetail, branchHours], {
+        opacity: 0, duration: 0.18, onComplete: () => {
+          apply();
+          gsap.to([branchDetail, branchHours], { opacity: 1, duration: 0.3 });
+        }
+      });
+    } else apply();
+  });
+});
+
+/* smooth scroll triggers */
+document.querySelectorAll('[data-scroll]').forEach((btn) => {
+  btn.addEventListener('click', () => lenis.scrollTo(btn.dataset.scroll, { offset: -10, duration: 1.6 }));
+});
+const bookBtn = document.getElementById('book-btn');
+if (bookBtn) bookBtn.addEventListener('click', () => lenis.scrollTo('#ch5', { offset: -10, duration: 1.8 }));
+
+/* magnetic hover */
+document.querySelectorAll('.magnetic').forEach((el) => {
+  el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    gsap.to(el, { x: x * 0.28, y: y * 0.34, duration: 0.5, ease: 'power3.out' });
+  });
+  el.addEventListener('pointerleave', () => {
+    gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.42)' });
+  });
+});
+
+/* booking console */
+const bookingForm = document.getElementById('booking');
+const consolePanel = document.getElementById('console');
+const confirmBtn = document.getElementById('confirm-btn');
+const confirmLine = document.getElementById('confirm-line');
+
+if (bookingForm) {
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name');
+    const phone = document.getElementById('f-phone');
+    const date = document.getElementById('f-date');
+    let valid = true;
+    [name, phone, date].forEach((f) => {
+      const ok = f.value.trim().length > 0;
+      f.classList.toggle('is-invalid', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) {
+      gsap.fromTo(consolePanel, { x: -9 }, { x: 0, duration: 0.6, ease: 'elastic.out(1, 0.35)' });
+      if (confirmLine) {
+        confirmLine.textContent = '⚠ COMPLETE REQUIRED FIELDS TO LOCK THE SLOT';
+        confirmLine.style.color = '#FF6B6B';
+        confirmLine.classList.remove('hidden');
+        gsap.fromTo(confirmLine, { opacity: 0 }, { opacity: 1, duration: 0.35 });
+      }
+      return;
+    }
+    const ref = 'GG-' + Math.floor(1000 + Math.random() * 9000);
+    const branch = document.getElementById('f-branch').value;
+    const when = `${date.value} • ${document.getElementById('f-time').value || '—'} WIB`;
+    if (confirmLine) {
+      confirmLine.style.color = '#D4AF37';
+      confirmLine.textContent = `✓ PRIORITY SLOT LOCKED • ${ref} • ${branch} • ${when} • WE CONFIRM VIA WHATSAPP`;
+      confirmLine.classList.remove('hidden');
+      gsap.fromTo(confirmLine, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+    }
+    if (confirmBtn) {
+      confirmBtn.textContent = 'APPOINTMENT CONFIRMED ✓';
+      gsap.fromTo(confirmBtn, { scale: 0.98 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' });
+    }
+    if (consolePanel) consolePanel.classList.add('is-locked');
+    gsap.to(fxTarget, { gold: 1.0, scan: 0.6, duration: 1.0, ease: 'power2.out' });
+  });
+}
+
+/* section reveals */
+gsap.utils.toArray('.reveal').forEach((el) => {
+  gsap.from(el, {
+    y: 44, opacity: 0, duration: 1.1, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' }
+  });
+});
+
+/* =========================================================
+   15 — BOOT: preloader + cinematic intro
+   ========================================================= */
+artifact.add(innerGroup);      // internal structure rides with the artifact
+artifact.add(goldCoreLight);   // champagne core glow travels inside the glass
+
+gsap.set('.hero-anim', { y: 38, opacity: 0 });
+gsap.set('header', { opacity: 0, y: -14 });
+
+const intro = gsap.timeline();
+intro
+  .to('#pre-bar', { width: '100%', duration: 0.9, ease: 'power2.inOut' })
+  .to('#preloader', {
+    opacity: 0, duration: 0.7, ease: 'power2.out',
+    onComplete: () => { const el = document.getElementById('preloader'); if (el) el.remove(); }
+  }, '+=0.1')
+  .to('header', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.45')
+  .to('.hero-anim', { y: 0, opacity: 1, duration: 1.15, ease: 'power3.out', stagger: 0.1 }, '-=0.55')
+  .to(introOffset, { z: 0, y: 0, duration: 2.0, ease: 'power3.out' }, 0.55);
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+window.addEventListener('load', () => ScrollTrigger.refresh());
+
+setProtocol(0);
+requestAnimationFrame(tick);
+
+
+</script>
+
+
+</body>
+</html>
