@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "shiftY": 1.7895948886871338,
+  "cutTop": 1.9495948886871337,
+  "cutMid": 0.4095948886871339,
+  "bounds": {
+    "minX": -2.4547157287597656,
+    "maxX": 2.4198050498962402,
+    "minY": -3.5017664432525635,
+    "maxY": 3.5017664432525635,
+    "minZ": -1.936855673789978,
+    "maxZ": 1.7643811702728271
+  },
+  "parts": {
+    "full": {
+      "vertexCount": 30296,
+      "indexCount": 181800,
+      "byteOffset": 0,
+      "layout": {
+        "positions": 0,
+        "normals": 363552,
+        "cut": 727104,
+        "indices": 848288
+      }
+    },
+    "pieceTop": {
+      "vertexCount": 12784,
+      "indexCount": 76740,
+      "byteOffset": 1575488,
+      "layout": {
+        "positions": 1575488,
+        "normals": 1728896,
+        "cut": 1882304,
+        "indices": 1933440
+      }
+    },
+    "pieceMid": {
+      "vertexCount": 3604,
+      "indexCount": 20898,
+      "byteOffset": 2240400,
+      "layout": {
+        "positions": 2240400,
+        "normals": 2283648,
+        "cut": 2326896,
+        "indices": 2341312
+      }
+    },
+    "pieceRoots": {
+      "vertexCount": 2827,
+      "indexCount": 16278,
+      "byteOffset": 2424904,
+      "layout": {
+        "positions": 2424904,
+        "normals": 2458828,
+        "cut": 2492752,
+        "indices": 2504060
+      }
+    },
+    "core": {
+      "vertexCount": 3219,
+      "indexCount": 18576,
+      "byteOffset": 2569172,
+      "layout": {
+        "positions": 2569172,
+        "normals": 2607800,
+        "cut": 2646428,
+        "indices": 2659304
+      }
+    }
+  }
+}
